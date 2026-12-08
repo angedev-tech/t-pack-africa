@@ -17,7 +17,9 @@
       window.location.replace("tableau-de-bord.html");
     }).catch(function () {});
   } else {
-    etat.textContent = "La connexion Supabase n’est pas configurée. L’URL du projet et sa clé publiable doivent être renseignées avant d’activer l’administration.";
+    etat.textContent = configuration && configuration.diagnosticConfiguration
+      ? configuration.diagnosticConfiguration()
+      : "Le client Supabase n’est pas chargé. Vérifiez les fichiers JavaScript de configuration.";
   }
 
   formulaire.addEventListener("submit", async function (evenement) {

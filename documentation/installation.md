@@ -20,7 +20,7 @@ GitHub Pages doit publier la racine du dépôt, où se trouvent `index.html` et 
 
 ## Configuration Supabase
 
-Dans `services/configuration-supabase.js`, renseignez `url` et `clePublique` avec l’URL d’un vrai projet et sa clé publiable/anon. Cette clé sera visible dans le navigateur; n’y placez pas `service_role`, un mot de passe ou un jeton privé.
+Dans `services/configuration-supabase.js`, renseignez `url` et `clePublique` avec l’URL d’un vrai projet et sa clé publique exacte. Le client accepte la clé `sb_publishable_…` ou une ancienne clé JWT dont le rôle est `anon`. Cette clé sera visible dans le navigateur; n’y placez jamais `sb_secret_`, `service_role`, un mot de passe ou un jeton privé. Le client affiche un diagnostic si l’URL ou le format de clé ne convient pas.
 
 Sur un nouveau projet, appliquez les scripts SQL dans l’ordre de `base-de-donnees/schema.sql`. Sur une base déjà utilisée, comparez son schéma et préparez une migration de mise à niveau ainsi qu’une sauvegarde au lieu d’exécuter les scripts de création tels quels.
 

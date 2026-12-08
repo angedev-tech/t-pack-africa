@@ -83,7 +83,7 @@ Les pages sont protégées par Supabase Auth et les politiques RLS, sous réserv
 | `scripts/administration/gestion-categories.js` | JavaScript | Gestion des catégories |
 | `scripts/administration/gestion-devis.js` | JavaScript | Liste des devis et modification de leur statut |
 | `scripts/administration/parametres.js` | JavaScript | Gestion des blocs de contenu |
-| `services/configuration-supabase.js` | JavaScript | URL et clé publiable du projet; champs actuellement vides |
+| `services/configuration-supabase.js` | JavaScript | URL du projet et emplacement de sa clé publiable; la clé doit correspondre au format accepté |
 | `services/client-supabase.js` | JavaScript | Appels REST, Auth et Storage sans dépendance npm |
 | `services/authentification.js` | JavaScript | Session Auth, renouvellement et contrôle du rôle |
 | `services/service-produits.js` | JavaScript | Lecture publique et gestion administrateur des produits |
@@ -100,6 +100,6 @@ Les pages n’intègrent pas de CSS ni de code JavaScript en ligne. Aucun fichie
 
 ## Activation des services
 
-Le catalogue dynamique, l’enregistrement des demandes et les écrans d’administration utilisent les services Supabase, mais leur configuration est vide. Il faut fournir l’URL du projet et une clé publiée/anon, appliquer les scripts SQL dans l’ordre indiqué par `base-de-donnees/schema.sql`, créer un compte Auth, puis inscrire son UUID dans `public.administrateurs`. Le formulaire de devis nécessite aussi une durée de conservation définie avant son activation publique.
+Le catalogue dynamique, l’enregistrement des demandes et les écrans d’administration utilisent les services Supabase. Le client accepte une clé `sb_publishable_…` ou une ancienne clé JWT ayant le rôle `anon`; une valeur au mauvais format désactive les appels et affiche un diagnostic. Il faut appliquer les scripts SQL dans l’ordre indiqué par `base-de-donnees/schema.sql`, créer un compte Auth, puis inscrire son UUID dans `public.administrateurs`. Le formulaire de devis nécessite aussi une durée de conservation définie avant son activation publique.
 
 Les demandes publiques ne sont pas protégées contre le spam par une limite de débit. Ajouter un contrôle anti-robot ou un mécanisme de limitation avant un lancement à grande échelle.

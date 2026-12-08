@@ -1,8 +1,9 @@
 "use strict";
 
-// Renseigner uniquement l’URL du projet et une clé publiable Supabase.
-// Ne jamais ajouter ici de clé secrète, service_role ou mot de passe.
+// Renseigner l’URL du projet et sa clé publiable exacte (sb_publishable_…).
+// Une ancienne clé JWT anon reste acceptée. Ne jamais ajouter sb_secret_,
+// service_role, mot de passe ou jeton privé dans le code du navigateur.
 window.configurationSupabase = Object.freeze({
   url: "https://ddiucplqijvsgykgvenl.supabase.co",
-  clePublique: "sb_publishablpue_rESGXdHFNR_FyYhSQew9Lw_vuId4n8S"
+  clePublique: "sb_publishable_rESGXdHFNR_FyYhSQew9Lw_vuId4n8S"
 });

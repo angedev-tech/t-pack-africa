@@ -10,25 +10,35 @@
     try {
       const parties = cle.split(".");
       if (parties.length !== 3) return false;
-      const charge = parties[1].replace(/-/g, "+").replace(/_/g, "/");
+      let charge = parties[1].replace(/-/g, "+").replace(/_/g, "/");
+      charge += "=".repeat((4 - charge.length % 4) % 4);
       return JSON.parse(atob(charge)).role === "anon";
     } catch (_) {
       return false;
     }
   }
 
-  function estConfigure() {
+  function diagnosticConfiguration() {
+    if (typeof configuration.url !== "string" || !configuration.url.trim()) {
+      return "Renseignez l’URL du projet Supabase.";
+    }
     try {
       const adresse = new URL(configuration.url);
       const domaineValide = adresse.protocol === "https:" && /^[a-z0-9-]+\.supabase\.co$/.test(adresse.hostname) && !adresse.port && !adresse.username && !adresse.password && adresse.pathname === "/" && !adresse.search && !adresse.hash;
       const origineSure = location.protocol === "https:" || (location.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname));
-      if (!domaineValide || !origineSure || !estClePublique(configuration.clePublique)) return false;
+      if (!domaineValide) return "L’URL Supabase doit être l’URL HTTPS du projet, au format https://<projet>.supabase.co.";
+      if (!origineSure) return "Le site doit être chargé en HTTPS (ou depuis localhost) pour communiquer avec Supabase.";
+      if (!estClePublique(configuration.clePublique)) {
+        return "La clé Supabase n’est pas une clé publique reconnue. Copiez la clé sb_publishable_… exacte du projet ou son ancienne clé JWT anon. N’utilisez jamais sb_secret_ ou service_role dans le navigateur.";
+      }
       origine = adresse.origin;
-      return true;
+      return "";
     } catch (_) {
-      return false;
+      return "L’URL du projet Supabase est invalide.";
     }
   }
+
+  function estConfigure() { return diagnosticConfiguration() === ""; }
 
   function entetes(jeton, contenuJson) {
     const entetesRequete = {
@@ -41,7 +51,8 @@
 
   async function appeler(api, chemin, options) {
     const parametres = options || {};
-    if (!estConfigure()) throw new Error("Supabase n’est pas configuré. Renseignez l’URL du projet et sa clé publiable.");
+    const diagnostic = diagnosticConfiguration();
+    if (diagnostic) throw new Error(diagnostic);
     const racine = api === "auth" ? "/auth/v1/" : api === "storage" ? "/storage/v1/" : "/rest/v1/";
     const methode = parametres.methode || "GET";
     const contientJson = parametres.corps !== undefined && !(parametres.corps instanceof Blob);
@@ -75,6 +86,7 @@
   window.tpackAfrica = window.tpackAfrica || {};
   window.tpackAfrica.supabase = Object.freeze({
     estConfigure,
+    diagnosticConfiguration,
     appeler,
     clePublique: function () { return configuration.clePublique || ""; }
   });
