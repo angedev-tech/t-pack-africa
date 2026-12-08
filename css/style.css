@@ -23,10 +23,10 @@ a{color:inherit} button,input,textarea{font:inherit} button{cursor:pointer}
 .bouton-blanc{background:#fff;color:var(--vert)}.bouton-blanc:hover{background:#eaf3eb}.bouton-contour{color:#fff;border-color:rgba(255,255,255,.72);background:transparent}.bouton-contour:hover{background:rgba(255,255,255,.12)}
 .bouton-ligne{color:var(--vert);background:#fff;border-color:#9db9a3}.bouton-ligne:hover{background:#f2f7f2}
 .compteur{display:inline-grid;place-items:center;min-width:1.4rem;height:1.4rem;padding:0 .3rem;border-radius:1rem;background:#fff;color:var(--vert);font-size:.75rem}
-.accueil{background:linear-gradient(115deg,#0a3f24,#126638);color:#fff;overflow:hidden}.accueil-grille{display:grid;gap:2.75rem;align-items:center;padding-block:clamp(4.5rem,9vw,8rem)}
+.accueil{background-color:#0a3f24;background-image:linear-gradient(105deg,rgba(6,49,28,.97) 0%,rgba(8,63,34,.94) 52%,rgba(9,67,35,.8) 100%),url("../images/couverture.jpg");background-size:cover;background-position:center right;color:#fff;overflow:hidden}.accueil-grille{display:grid;gap:2.75rem;align-items:center;padding-block:clamp(4.5rem,9vw,8rem)}
 .accueil-texte{max-width:42rem}.accueil h1{font-size:clamp(2.7rem,6vw,5rem);line-height:1.04;letter-spacing:-.055em;margin:.65rem 0 1.4rem;text-wrap:balance}.accueil-texte>p:not(.surtitre){max-width:34rem;color:#e0efe2;font-size:clamp(1.05rem,2vw,1.25rem)}
 .accueil-image{border-radius:1.5rem;overflow:hidden;box-shadow:0 24px 80px rgb(0 0 0 / .2)}.accueil-image img{width:100%;aspect-ratio:12/5;object-fit:cover}
-.bandeau-page{padding-block:clamp(3.5rem,7vw,6rem);background:linear-gradient(115deg,#0a3f24,#126638);color:#fff}
+.bandeau-page{padding-block:clamp(3.5rem,7vw,6rem);background-color:#0a3f24;background-image:linear-gradient(105deg,rgba(6,49,28,.97) 0%,rgba(8,63,34,.93) 52%,rgba(9,67,35,.77) 100%),url("../images/couverture.jpg");background-size:cover;background-position:center right;color:#fff}
 .bandeau-page h1{max-width:52rem;margin:.5rem 0 1rem;font-size:clamp(2.35rem,5vw,4.25rem);line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
 .bandeau-page p:not(.surtitre){max-width:42rem;color:#e0efe2;font-size:clamp(1.05rem,2vw,1.2rem)}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
