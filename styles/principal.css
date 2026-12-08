@@ -1,0 +1,10 @@
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;color:var(--texte);background:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit} button,input,textarea{font:inherit} button{cursor:pointer}
+:focus-visible{outline:3px solid #1b7f38;outline-offset:4px}
+[hidden]{display:none!important}
+.conteneur{width:min(calc(100% - 2rem),var(--largeur));margin-inline:auto}
+.lien-evitement{position:fixed;z-index:100;top:-5rem;left:1rem;padding:.75rem 1rem;color:#fff;background:var(--vert);border-radius:.5rem}
+.lien-evitement:focus{top:1rem}

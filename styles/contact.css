@@ -1,0 +1,3 @@
+.contact-grille{display:grid;gap:2.5rem}.coordonnees{font-style:normal}.coordonnees a:not(.lien-fleche){color:var(--vert);text-underline-offset:.2em}
+.carte-geographique{height:clamp(18rem,45vw,29rem);overflow:hidden;border:1px solid var(--bord);border-radius:1rem;background:var(--gris)}.carte-geographique iframe{display:block;width:100%;height:100%;border:0}.carte-geographique-note{color:var(--doux);font-size:.9rem}.carte-geographique-note a{color:var(--vert);text-underline-offset:.2em}
+@media(min-width:64rem){.contact-grille{grid-template-columns:.9fr 1.1fr;gap:5rem}}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+  <title>Tableau de bord | T-Pack Africa</title>
+  <link rel="stylesheet" href="../styles/base.css"><link rel="stylesheet" href="../styles/boutons.css"><link rel="stylesheet" href="../styles/administration.css">
+  <script src="../services/configuration-supabase.js" defer></script><script src="../services/client-supabase.js" defer></script><script src="../services/authentification.js" defer></script><script src="../services/service-produits.js" defer></script><script src="../services/service-categories.js" defer></script><script src="../services/service-devis.js" defer></script><script src="../scripts/administration/principal.js" defer></script><script src="../scripts/administration/tableau-de-bord.js" defer></script>
+</head>
+<body class="page-administration" data-page-administration="tableau-de-bord">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete-administration"><a class="marque-administration" href="../index.html"><img src="../images/logo.jpg" alt="" width="48" height="48"><span><strong>T-Pack Africa</strong><small>Administration</small></span></a><button class="bouton bouton-ligne" type="button" data-deconnexion>Déconnexion</button></header>
+  <main class="contenu-administration" id="contenu">
+    <div class="tableau-entete"><div><p class="surtitre-administration">Vue générale</p><h1>Tableau de bord</h1><p>Suivez les contenus et les demandes du site.</p></div><div class="actions-administration"><a class="bouton bouton-vert" href="demandes-devis.html">Voir les demandes</a></div></div>
+    <nav class="menu-administration" aria-label="Administration"><a aria-current="page" href="tableau-de-bord.html">Tableau de bord</a><a href="produits.html">Produits</a><a href="categories.html">Catégories</a><a href="demandes-devis.html">Demandes de devis</a><a href="parametres.html">Contenus et paramètres</a></nav>
+    <p class="message-administration" id="message-global-administration" role="status" aria-live="polite"></p>
+    <section class="grille-statistiques" aria-label="Statistiques"><article class="carte-statistique"><h2>Produits</h2><p id="nombre-produits">—</p><span>Enregistrés dans le catalogue</span></article><article class="carte-statistique"><h2>Catégories</h2><p id="nombre-categories">—</p><span>Actives ou masquées</span></article><article class="carte-statistique"><h2>Demandes reçues</h2><p id="nombre-demandes">—</p><span>Total enregistré</span></article><article class="carte-statistique"><h2>À traiter</h2><p id="nombre-attente">—</p><span>Demandes nouvelles</span></article></section>
+    <section class="panneau-administration"><div class="panneau-entete"><h2>Demandes récentes</h2></div><ul class="liste-demandes" id="liste-demandes"></ul><p class="etat-vide" id="etat-demandes"></p></section>
+  </main>
+</body>
+</html>

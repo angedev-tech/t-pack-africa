@@ -1,0 +1,38 @@
+# Installation et prévisualisation
+
+## Prérequis
+
+Le site utilise HTML, CSS et JavaScript natif. Il n’y a ni `package.json`, ni paquet npm, ni étape de compilation à exécuter.
+
+## Prévisualisation locale
+
+Depuis la racine du dépôt, démarrez un serveur statique simple :
+
+```powershell
+python -m http.server 8000
+```
+
+Ouvrez ensuite `http://localhost:8000/`. Pour arrêter le serveur, utilisez `Ctrl+C` dans le terminal. Python sert uniquement à prévisualiser les fichiers.
+
+## Publication
+
+GitHub Pages doit publier la racine du dépôt, où se trouvent `index.html` et les autres pages. Les fichiers CSS, JavaScript et images sont chargés par des chemins relatifs (`styles/`, `scripts/`, `services/` et `images/`). Les anciens chemins `devis.html` et `administration.html` redirigent vers les nouvelles pages.
+
+## Configuration Supabase
+
+Dans `services/configuration-supabase.js`, renseignez `url` et `clePublique` avec l’URL d’un vrai projet et sa clé publiable/anon. Cette clé sera visible dans le navigateur; n’y placez pas `service_role`, un mot de passe ou un jeton privé.
+
+Sur un nouveau projet, appliquez les scripts SQL dans l’ordre de `base-de-donnees/schema.sql`. Sur une base déjà utilisée, comparez son schéma et préparez une migration de mise à niveau ainsi qu’une sauvegarde au lieu d’exécuter les scripts de création tels quels.
+
+Créez le premier compte dans Supabase Auth, puis ajoutez son UUID à `public.administrateurs` avec une opération SQL exécutée par un administrateur de la base. Les pages d’administration ne permettent pas d’accorder de nouveaux droits; cela évite de déléguer cette autorisation depuis le navigateur.
+
+Avant de publier l’option d’enregistrement des demandes, T-Pack Africa doit préciser sa durée de conservation et valider le texte de confidentialité. Le formulaire conserve aussi les options actuelles de préparation manuelle par WhatsApp et e-mail.
+
+## Fonctions
+
+- Les familles du catalogue restent visibles sans Supabase. Les produits détaillés publiés sont chargés depuis la base lorsqu’elle est configurée.
+- Le panier de devis demeure dans le navigateur.
+- Le formulaire peut enregistrer une demande lorsque Supabase et les règles RLS sont prêts; il peut aussi préparer un message que l’utilisateur vérifie et envoie lui-même.
+- L’administration permet de gérer produits, catégories, demandes, images et blocs de contenu pour un administrateur actif.
+
+Les scripts clients envoient des requêtes directement à Supabase. La base de données et Storage doivent donc appliquer leurs politiques RLS aux rôles `anon` et `authenticated`.

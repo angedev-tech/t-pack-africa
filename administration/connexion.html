@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Connexion administrateur | T-Pack Africa</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/boutons.css">
+  <link rel="stylesheet" href="../styles/administration.css">
+  <script src="../services/configuration-supabase.js" defer></script>
+  <script src="../services/client-supabase.js" defer></script>
+  <script src="../services/authentification.js" defer></script>
+  <script src="../scripts/administration/connexion.js" defer></script>
+</head>
+<body class="page-administration">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete-administration">
+    <a class="marque-administration" href="../index.html"><img src="../images/logo.jpg" alt="" width="48" height="48"><span><strong>T-Pack Africa</strong><small>Administration</small></span></a>
+    <a class="lien-retour" href="../index.html">Retour au site</a>
+  </header>
+  <main class="contenu-administration" id="contenu">
+    <div class="connexion-administration">
+      <div class="introduction-administration"><p class="surtitre-administration">Espace sécurisé</p><h1>Administration du site.</h1><p>Connectez-vous avec un compte Supabase autorisé par T-Pack Africa.</p></div>
+      <form class="formulaire-administration" id="formulaire-connexion">
+        <h2>Se connecter</h2>
+        <p id="etat-configuration" class="message-administration" role="status" aria-live="polite"></p>
+        <fieldset class="champs-connexion" id="champs-connexion" disabled>
+          <div class="champ-administration"><label for="email-administrateur">Adresse e-mail</label><input id="email-administrateur" name="email" type="email" autocomplete="username" maxlength="254" required></div>
+          <div class="champ-administration"><label for="mot-de-passe-administrateur">Mot de passe</label><input id="mot-de-passe-administrateur" name="mot-de-passe" type="password" autocomplete="current-password" required></div>
+        </fieldset>
+        <button class="bouton bouton-vert bouton-connexion" id="bouton-connexion" type="submit" disabled>Se connecter</button>
+        <p class="message-administration" id="message-connexion" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

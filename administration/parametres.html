@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+  <title>Contenus et paramètres | T-Pack Africa</title><link rel="stylesheet" href="../styles/base.css"><link rel="stylesheet" href="../styles/boutons.css"><link rel="stylesheet" href="../styles/administration.css">
+  <script src="../services/configuration-supabase.js" defer></script><script src="../services/client-supabase.js" defer></script><script src="../services/authentification.js" defer></script><script src="../services/service-contenu.js" defer></script><script src="../scripts/administration/principal.js" defer></script><script src="../scripts/administration/parametres.js" defer></script>
+</head>
+<body class="page-administration" data-page-administration="parametres">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a><header class="entete-administration"><a class="marque-administration" href="../index.html"><img src="../images/logo.jpg" alt="" width="48" height="48"><span><strong>T-Pack Africa</strong><small>Administration</small></span></a><button class="bouton bouton-ligne" type="button" data-deconnexion>Déconnexion</button></header>
+  <main class="contenu-administration" id="contenu"><div class="tableau-entete"><div><p class="surtitre-administration">Contenus du site</p><h1>Paramètres</h1><p>Gérez les blocs de contenu enregistrés dans Supabase.</p></div></div>
+    <nav class="menu-administration" aria-label="Administration"><a href="tableau-de-bord.html">Tableau de bord</a><a href="produits.html">Produits</a><a href="categories.html">Catégories</a><a href="demandes-devis.html">Demandes de devis</a><a aria-current="page" href="parametres.html">Contenus et paramètres</a></nav>
+    <p class="message-administration" id="message-global-administration" role="status" aria-live="polite"></p><div class="grille-gestion-administration"><section class="panneau-administration"><h2 id="titre-formulaire-contenu">Ajouter un bloc de contenu</h2><form id="formulaire-contenu"><input type="hidden" name="id"><div class="champ-administration"><label for="cle-contenu">Clé *</label><input id="cle-contenu" name="cle" pattern="[a-z0-9-]+" maxlength="80" required></div><div class="champ-administration"><label for="titre-contenu">Titre *</label><input id="titre-contenu" name="titre" maxlength="160" required></div><div class="champ-administration"><label for="texte-contenu">Contenu *</label><textarea id="texte-contenu" name="contenu" maxlength="12000" rows="7" required></textarea></div><label class="case-administration"><input name="publie" type="checkbox"> Publier ce bloc</label><div class="actions-administration"><button class="bouton bouton-vert" type="submit">Enregistrer</button><button class="bouton bouton-ligne" id="annuler-contenu" type="button" hidden>Annuler la modification</button></div></form></section><section class="panneau-administration"><h2>Blocs enregistrés</h2><div class="liste-tableau" id="liste-contenu"></div><p class="etat-vide" id="etat-contenu"></p></section></div>
+  </main>
+</body>
+</html>

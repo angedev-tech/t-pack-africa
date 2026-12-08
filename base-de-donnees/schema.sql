@@ -1,0 +1,10 @@
+-- Ordre d’application du schéma Supabase T-Pack Africa :
+-- 1. 001_tableau_bord.sql (tables de départ et RLS du tableau de bord)
+-- 2. tables.sql
+-- 3. relations.sql
+-- 4. fonctions.sql
+-- 5. politiques-securite.sql
+-- 6. donnees-initiales.sql
+--
+-- Les scripts sont séparés par responsabilité et doivent être appliqués dans cet
+-- ordre sur un nouveau projet. Ils ne sont pas appliqués automatiquement.

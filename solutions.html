@@ -13,19 +13,21 @@
   <meta property="og:description" content="Découvrez les solutions d’emballage par secteur d’activité.">
   <title>Nos solutions | T-Pack Africa</title>
   <link rel="icon" href="images/logo.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/entete.css">
-  <link rel="stylesheet" href="css/boutons.css">
-  <link rel="stylesheet" href="css/accueil.css">
-  <link rel="stylesheet" href="css/sections.css">
-  <link rel="stylesheet" href="css/catalogue.css">
-  <link rel="stylesheet" href="css/secteurs.css">
-  <link rel="stylesheet" href="css/formulaires.css">
-  <link rel="stylesheet" href="css/informations.css">
-  <link rel="stylesheet" href="css/pied-de-page.css">
-  <link rel="stylesheet" href="css/adaptation.css">
-  <script src="js/navigation.js" defer></script>
-  <script src="js/panier.js" defer></script>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/entete.css">
+  <link rel="stylesheet" href="styles/navigation.css">
+  <link rel="stylesheet" href="styles/boutons.css">
+  <link rel="stylesheet" href="styles/accueil.css">
+  <link rel="stylesheet" href="styles/sections.css">
+  <link rel="stylesheet" href="styles/catalogue.css">
+  <link rel="stylesheet" href="styles/solutions.css">
+  <link rel="stylesheet" href="styles/formulaires.css">
+  <link rel="stylesheet" href="styles/informations.css">
+  <link rel="stylesheet" href="styles/pied-de-page.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+  <script src="scripts/principal.js" defer></script>
+  <script src="scripts/navigation.js" defer></script>
+  <script src="scripts/panier.js" defer></script>
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -38,14 +40,14 @@
       <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true">☰</span></button>
       <nav class="navigation" id="navigation" aria-label="Navigation principale">
         <a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="produits.html">Nos produits</a><a href="solutions.html">Nos solutions</a><a href="solutions.html#secteurs">Nos secteurs</a><a href="contact.html">Contact</a>
-        <a class="bouton bouton-vert" href="devis.html">Demander un devis <span class="compteur" data-compteur hidden>0</span></a>
+        <a class="bouton bouton-vert" href="demande-devis.html">Demander un devis <span class="compteur" data-compteur hidden>0</span></a>
       </nav>
     </div>
   </header>
   <main id="contenu">
     <section class="bandeau-page"><div class="conteneur"><p class="surtitre surtitre-clair">Nos solutions</p><h1>Des emballages pensés pour votre métier.</h1><p>Choisissez votre activité et découvrez les familles adaptées à vos besoins.</p></div></section>
-    <section class="section"><div class="conteneur"><div class="section-entete"><div><p class="surtitre">Nos solutions par métier</p><h2>Des solutions pour votre activité.</h2></div><p>Explorez les familles d’emballages puis échangez avec notre équipe sur votre besoin.</p></div><div class="grille-secteurs" id="secteurs"><article><h3>Restauration</h3><p>Contenants, gobelets, sacs et accessoires pour la vente à emporter, la livraison et le service en salle.</p><p><strong>Familles associées :</strong> Emballages alimentaires, gobelets, pots et sacs.</p><a class="lien-fleche" href="produits.html">Explorer le catalogue </a></article><article><h3>Boulangerie et pâtisserie</h3><p>Boîtes, sacs et sachets pour présenter, protéger et transporter vos créations.</p><p><strong>Familles associées :</strong> Boîtes et cartons, sacs et emballages alimentaires.</p><a class="lien-fleche" href="produits.html">Explorer le catalogue </a></article><article><h3>Agroalimentaire</h3><p>Pots, bocaux, sachets et bouteilles pour conditionner vos produits et soigner leur présentation.</p><p><strong>Familles associées :</strong> Pots et bols, sacs, gobelets et bouteilles.</p><a class="lien-fleche" href="produits.html">Explorer le catalogue </a></article><article><h3>Cosmétique et beauté</h3><p>Contenants, pochettes et emballages pour vos produits de beauté et de soin.</p><p><strong>Familles associées :</strong> Emballages cosmétiques, pochettes et boîtes.</p><a class="lien-fleche" href="produits.html">Explorer le catalogue </a></article><article><h3>Commerce et distribution</h3><p>Sacs, pochettes et accessoires pour emballer les achats de vos clients.</p><p><strong>Familles associées :</strong> Sacs et sachets, pochettes et accessoires.</p><a class="lien-fleche" href="produits.html">Explorer le catalogue </a></article><article><h3>Industrie et logistique</h3><p>Cartons et fournitures pour stocker, transporter et expédier vos marchandises.</p><p><strong>Familles associées :</strong> Boîtes et cartons, fournitures professionnelles.</p><a class="lien-fleche" href="produits.html">Explorer le catalogue </a></article><article><h3>Entreprises et marques</h3><p>Emballer, présenter et transporter vos produits en tenant compte de votre activité et de votre identité.</p><p><strong>À préciser :</strong> dimensions, quantités et éventuel besoin de personnalisation.</p><a class="lien-fleche" href="devis.html">Parler de votre projet </a></article></div></div></section>
-    <section class="section section-vert"><div class="conteneur"><p class="surtitre surtitre-clair">Votre activité, notre attention</p><h2>Le bon emballage fait toute la différence.</h2><p>Trouvons ensemble les solutions adaptées à votre activité.</p><div class="actions"><a class="bouton bouton-blanc" href="devis.html">Demander un devis</a><a class="bouton bouton-contour" href="contact.html">Nous contacter</a></div></div></section>
+    <section class="section"><div class="conteneur"><div class="section-entete"><div><p class="surtitre">Nos solutions par métier</p><h2>Des solutions pour votre activité.</h2></div><p>Explorez les familles d’emballages puis échangez avec notre équipe sur votre besoin.</p></div><div class="grille-secteurs" id="secteurs"><article><h3>Restauration</h3><p>Contenants, gobelets, sacs et accessoires pour la vente à emporter, la livraison et le service en salle.</p><p><strong>Familles associées :</strong> Emballages alimentaires, gobelets, pots et sacs.</p><a class="lien-fleche" href="produits.html">Explorer le catalogue </a></article><article><h3>Boulangerie et pâtisserie</h3><p>Boîtes, sacs et sachets pour présenter, protéger et transporter vos créations.</p><p><strong>Familles associées :</strong> Boîtes et cartons, sacs et emballages alimentaires.</p><a class="lien-fleche" href="produits.html">Explorer le catalogue </a></article><article><h3>Agroalimentaire</h3><p>Pots, bocaux, sachets et bouteilles pour conditionner vos produits et soigner leur présentation.</p><p><strong>Familles associées :</strong> Pots et bols, sacs, gobelets et bouteilles.</p><a class="lien-fleche" href="produits.html">Explorer le catalogue </a></article><article><h3>Cosmétique et beauté</h3><p>Contenants, pochettes et emballages pour vos produits de beauté et de soin.</p><p><strong>Familles associées :</strong> Emballages cosmétiques, pochettes et boîtes.</p><a class="lien-fleche" href="produits.html">Explorer le catalogue </a></article><article><h3>Commerce et distribution</h3><p>Sacs, pochettes et accessoires pour emballer les achats de vos clients.</p><p><strong>Familles associées :</strong> Sacs et sachets, pochettes et accessoires.</p><a class="lien-fleche" href="produits.html">Explorer le catalogue </a></article><article><h3>Industrie et logistique</h3><p>Cartons et fournitures pour stocker, transporter et expédier vos marchandises.</p><p><strong>Familles associées :</strong> Boîtes et cartons, fournitures professionnelles.</p><a class="lien-fleche" href="produits.html">Explorer le catalogue </a></article><article><h3>Entreprises et marques</h3><p>Emballer, présenter et transporter vos produits en tenant compte de votre activité et de votre identité.</p><p><strong>À préciser :</strong> dimensions, quantités et éventuel besoin de personnalisation.</p><a class="lien-fleche" href="demande-devis.html">Parler de votre projet </a></article></div></div></section>
+    <section class="section section-vert"><div class="conteneur"><p class="surtitre surtitre-clair">Votre activité, notre attention</p><h2>Le bon emballage fait toute la différence.</h2><p>Trouvons ensemble les solutions adaptées à votre activité.</p><div class="actions"><a class="bouton bouton-blanc" href="demande-devis.html">Demander un devis</a><a class="bouton bouton-contour" href="contact.html">Nous contacter</a></div></div></section>
   </main>
   <footer class="pied"><div class="conteneur pied-grille"><div><a class="pied-marque" href="index.html"><img src="images/logo.jpg" alt="" width="48" height="47"> T-Pack Africa</a><p>Emballages, fournitures et équipements pour les professionnels et les entreprises.</p></div><nav aria-label="Navigation de pied de page"><h2>Navigation</h2><a href="a-propos.html">À propos</a><a href="produits.html">Nos produits</a><a href="solutions.html">Nos solutions</a><a href="realisations.html">Nos réalisations</a><a href="actualites.html">Actualités</a><a href="faq.html">Questions fréquentes</a><a href="contact.html">Contact</a></nav><nav aria-label="Familles de produits"><h2>Nos emballages</h2><a href="familles.html#emballages-alimentaires">Emballages alimentaires</a><a href="familles.html#sacs-et-sachets">Sacs et sachets</a><a href="familles.html#boites-et-cartons">Boîtes et cartons</a><a href="produits.html">Toutes les familles</a></nav><div><h2>Retrouvez-nous</h2><a href="tel:+22892189393">+228 92 18 93 93</a><a href="mailto:tpacktogo@gmail.com">tpacktogo@gmail.com</a><a href="https://www.facebook.com/tpack.africa" target="_blank" rel="noopener noreferrer">Facebook </a><a href="https://www.instagram.com/tpack.africa/" target="_blank" rel="noopener noreferrer">Instagram </a></div></div><div class="conteneur pied-bas">© <span id="annee"></span> T-Pack Africa. Tous droits réservés. <span class="pied-juridique"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Politique de confidentialité</a> · <a href="administration.html">Administration</a></span></div></footer>
   <a class="lien-messagerie" href="https://wa.me/22892189393" target="_blank" rel="noopener noreferrer" aria-label="Écrire à T-Pack Africa sur WhatsApp, ouvre un nouvel onglet">WhatsApp </a>

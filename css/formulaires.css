@@ -1,5 +1,0 @@
-.devis-grille,.contact-grille,.faq-grille{display:grid;gap:2.5rem}.devis-grille>div>p:not(.surtitre){max-width:32rem;color:#e0efe2}.devis-grille>div a{color:#fff}
-.formulaire{padding:clamp(1.25rem,3vw,2rem);border-radius:1rem;color:var(--texte);box-shadow:var(--ombre)}.formulaire-clair,.formulaire-blanc{background:#fff}.formulaire h3{font-size:1.5rem;margin:0 0 .5rem}.formulaire>p{color:var(--doux)}
-.formulaire button[type="submit"]{display:none}.script-actif .formulaire button[type="submit"]{display:inline-flex}
-.champs{display:grid;gap:1rem;margin-top:1.4rem}.champ{display:grid;gap:.35rem}.champ textarea{resize:vertical;min-height:7rem}.formulaire-aide{font-size:.85rem}.formulaire .actions{margin-top:1rem}
-.panier{display:grid;gap:.75rem}.panier-ligne{display:grid;gap:.5rem;padding:.9rem;border:1px solid var(--bord);border-radius:.6rem}.panier-ligne label{font-size:.85rem;font-weight:700}.panier-ligne button{justify-self:start;padding:.25rem 0;border:0;background:none;color:#9a2118;text-decoration:underline}.panier-ligne input{min-height:2.6rem}

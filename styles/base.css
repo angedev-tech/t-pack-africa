@@ -1,0 +1,3 @@
+/* Point d’entrée de compatibilité pour les pages existantes. */
+@import url("variables.css");
+@import url("principal.css");
