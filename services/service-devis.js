@@ -28,19 +28,53 @@
     for (const [cle, maximum] of Object.entries(longueurs)) {
       if (demande[cle] && demande[cle].length > maximum) throw new Error("Le champ « " + cle + " » dépasse la longueur autorisée.");
     }
-    const lignes = await client().appeler("rest", "demandes_devis", { methode: "POST", corps: demande, entetes: { Prefer: "return=representation" } });
-    return lignes[0] || null;
+    await client().appeler("rest", "demandes_devis", { methode: "POST", corps: demande, entetes: { Prefer: "return=minimal" } });
+    return true;
   }
 
-  async function lister() {
-    const parametres = new URLSearchParams({ select: "id,nom,entreprise,email,telephone,secteur,produit,quantite,dimensions,delai,lieu,message,statut,cree_le", order: "cree_le.desc", limit: "200" });
-    return auth().appelerAdministrateur("rest", "demandes_devis?" + parametres);
+  function normaliserRecherche(valeur) {
+    return String(valeur || "")
+      .normalize("NFC")
+      .slice(0, 80)
+      .replace(/[^\p{L}\p{N}@.\s-]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
-  async function compter(statut) {
-    const filtres = { select: "id" };
-    if (statut) filtres.statut = "eq." + statut;
-    const parametres = new URLSearchParams(filtres);
+  function appliquerFiltres(parametres, options) {
+    const statut = options.statut || "";
+    if (statut && !["nouveau", "en_cours", "traite"].includes(statut)) {
+      throw new Error("Filtre de statut invalide.");
+    }
+    if (statut) parametres.set("statut", "eq." + statut);
+    const recherche = normaliserRecherche(options.recherche);
+    if (recherche) {
+      const terme = "*" + recherche + "*";
+      parametres.set("or", "(nom.ilike." + terme + ",entreprise.ilike." + terme + ",email.ilike." + terme + ")");
+    }
+  }
+
+  async function lister(options) {
+    const filtres = options || {};
+    const limiteDemandee = Number(filtres.limite);
+    const debutDemande = Number(filtres.debut);
+    const limite = Number.isFinite(limiteDemandee) ? Math.min(100, Math.max(1, Math.floor(limiteDemandee))) : 50;
+    const debut = Number.isFinite(debutDemande) ? Math.max(0, Math.floor(debutDemande)) : 0;
+    const ordre = filtres.ordre === "ancien" ? "asc" : "desc";
+    const parametres = new URLSearchParams({
+      select: "id,nom,entreprise,email,telephone,secteur,produit,quantite,dimensions,delai,lieu,message,statut,cree_le",
+      order: "cree_le." + ordre
+    });
+    appliquerFiltres(parametres, filtres);
+    return auth().appelerAdministrateur("rest", "demandes_devis?" + parametres, {
+      entetes: { Range: debut + "-" + (debut + limite - 1) }
+    });
+  }
+
+  async function compter(options) {
+    const filtres = typeof options === "string" ? { statut: options } : (options || {});
+    const parametres = new URLSearchParams({ select: "id" });
+    appliquerFiltres(parametres, filtres);
     const reponse = await auth().appelerAdministrateur("rest", "demandes_devis?" + parametres, {
       methode: "HEAD",
       entetes: { Prefer: "count=exact", Range: "0-0" }

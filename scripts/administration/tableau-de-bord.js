@@ -10,13 +10,23 @@
 
   async function charger() {
     const acces = await window.tpackAdmin.exigerAcces();
-    const resultats = await Promise.all([produits.listerAdministration(), categories.listerAdministration(), devis.compter(), devis.compter("nouveau"), devis.lister()]);
+    const resultats = await Promise.all([
+      produits.listerAdministration(),
+      categories.listerAdministration(),
+      devis.compter(),
+      devis.compter("nouveau"),
+      devis.compter("en_cours"),
+      devis.compter("traite"),
+      devis.lister({ limite: 5, ordre: "recent" })
+    ]);
     document.getElementById("nombre-produits").textContent = String(resultats[0].length);
     document.getElementById("nombre-categories").textContent = String(resultats[1].length);
     document.getElementById("nombre-demandes").textContent = String(resultats[2]);
-    document.getElementById("nombre-attente").textContent = String(resultats[3]);
+    document.getElementById("nombre-nouvelles-demandes").textContent = String(resultats[3]);
+    document.getElementById("nombre-demandes-en-cours").textContent = String(resultats[4]);
+    document.getElementById("nombre-demandes-traitees").textContent = String(resultats[5]);
     liste.replaceChildren();
-    const recentes = resultats[4].slice(0, 5);
+    const recentes = resultats[6];
     document.getElementById("etat-demandes").textContent = recentes.length ? "" : "Aucune demande enregistrée pour le moment.";
     recentes.forEach(function (demande) {
       const ligne = document.createElement("li");

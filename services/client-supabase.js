@@ -80,7 +80,9 @@
     if (reponse.status === 204) return null;
     if (methode === "HEAD") return reponse;
     const type = reponse.headers.get("content-type") || "";
-    return type.includes("application/json") ? reponse.json() : reponse;
+    if (!type.includes("application/json")) return reponse;
+    const contenu = await reponse.text();
+    return contenu ? JSON.parse(contenu) : null;
   }
 
   window.tpackAfrica = window.tpackAfrica || {};

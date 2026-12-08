@@ -14,9 +14,20 @@ python -m http.server 8000
 
 Ouvrez ensuite `http://localhost:8000/`. Pour arrêter le serveur, utilisez `Ctrl+C` dans le terminal. Python sert uniquement à prévisualiser les fichiers.
 
-## Publication
+## Publication sur GitHub Pages
 
 GitHub Pages doit publier la racine du dépôt, où se trouvent `index.html` et les autres pages. Les fichiers CSS, JavaScript et images sont chargés par des chemins relatifs (`styles/`, `scripts/`, `services/` et `images/`). Les anciens chemins `devis.html` et `administration.html` redirigent vers les nouvelles pages.
+
+## Déploiement sur Vercel
+
+Le dépôt contient `vercel.json` pour indiquer à Vercel de publier directement la racine du projet. Aucune commande de build, installation npm ou sortie `dist/` n’est nécessaire.
+
+1. Publiez le dépôt sur GitHub et connectez-vous à [Vercel](https://vercel.com/).
+2. Choisissez **Add New → Project**, puis importez `angedev-tech/t-pack-africa`.
+3. Gardez le répertoire racine du projet (`.`) et le framework **Other**. Laissez la commande de build vide; le répertoire de sortie est déjà défini par `vercel.json`.
+4. Cliquez sur **Deploy**. Les déploiements suivants seront déclenchés automatiquement par les nouveaux commits poussés sur GitHub.
+
+Après le déploiement, vérifiez les pages d’accueil, de demande de devis et d’administration, ainsi que l’accès à Supabase. Les clés et l’URL Supabase actuellement configurées dans `services/configuration-supabase.js` sont intégrées au JavaScript public du site : n’y mettez jamais de clé `sb_secret_` ou `service_role`. Pour modifier la configuration, mettez à jour ce fichier puis redéployez.
 
 ## Configuration Supabase
 
@@ -36,3 +47,26 @@ Avant de publier l’option d’enregistrement des demandes, T-Pack Africa doit 
 - L’administration permet de gérer produits, catégories, demandes, images et blocs de contenu pour un administrateur actif.
 
 Les scripts clients envoient des requêtes directement à Supabase. La base de données et Storage doivent donc appliquer leurs politiques RLS aux rôles `anon` et `authenticated`.
+
+## Table présente mais absente de l’API Supabase
+
+Si une table apparaît dans le Table Editor mais que l’API REST répond « table not found in the schema cache », vérifier que le schéma `public` figure dans les schémas exposés dans les paramètres Data API. Puis exécuter cette commande dans le SQL Editor du projet :
+
+```sql
+NOTIFY pgrst, 'reload schema';
+```
+
+Cette commande recharge le cache PostgREST sans modifier les lignes ni les tables. Après son exécution, réessayer le formulaire et l’administration.
+
+## Tests locaux du formulaire
+
+Node.js n’est nécessaire que pour exécuter les tests unitaires du système de devis; le site lui-même reste statique et ne nécessite pas Node en production. Depuis la racine du dépôt, lancez :
+
+```powershell
+node tests/service-devis.test.js
+node tests/formulaire-devis.test.js
+```
+
+Ces tests vérifient les données envoyées, les validations, la recherche et la pagination, le champ piège anti-robot, le double envoi et la gestion d’une erreur Supabase. Les tests d’intégration Supabase et l’affichage sur appareils réels nécessitent une base initialisée et un navigateur disponible.
+
+Le champ piège et le verrouillage des doubles clics filtrent les robots courants dans le navigateur. Une limitation résistante aux appels directs de l’API publique nécessite une fonction côté serveur avec limitation de débit et vérification anti-robot; le dépôt ne contient pas encore cette fonction.

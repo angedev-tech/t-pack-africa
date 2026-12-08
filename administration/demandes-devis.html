@@ -9,7 +9,22 @@
   <a class="lien-evitement" href="#contenu">Aller au contenu</a><header class="entete-administration"><a class="marque-administration" href="../index.html"><img src="../images/logo.jpg" alt="" width="48" height="48"><span><strong>T-Pack Africa</strong><small>Administration</small></span></a><button class="bouton bouton-ligne" type="button" data-deconnexion>Déconnexion</button></header>
   <main class="contenu-administration" id="contenu"><div class="tableau-entete"><div><p class="surtitre-administration">Relation client</p><h1>Demandes de devis</h1><p>Consultez les demandes enregistrées et mettez leur statut à jour.</p></div></div>
     <nav class="menu-administration" aria-label="Administration"><a href="tableau-de-bord.html">Tableau de bord</a><a href="produits.html">Produits</a><a href="categories.html">Catégories</a><a aria-current="page" href="demandes-devis.html">Demandes de devis</a><a href="parametres.html">Contenus et paramètres</a></nav>
-    <p class="message-administration" id="message-global-administration" role="status" aria-live="polite"></p><section class="panneau-administration"><div class="liste-demandes-admin" id="liste-devis" aria-live="polite"></div><p class="etat-vide" id="etat-devis"></p></section>
+    <p class="message-administration" id="message-global-administration" role="status" aria-live="polite"></p><section class="panneau-administration" aria-labelledby="titre-liste-devis">
+      <div class="panneau-entete"><h2 id="titre-liste-devis">Toutes les demandes</h2></div>
+      <form class="filtres-devis" id="filtres-devis" role="search">
+        <div class="champ-administration"><label for="recherche-devis">Rechercher par nom, entreprise ou e-mail</label><input id="recherche-devis" type="search" maxlength="80" autocomplete="off"></div>
+        <div class="champ-administration"><label for="filtre-statut-devis">Filtrer par statut</label><select id="filtre-statut-devis"><option value="">Tous les statuts</option><option value="nouveau">Nouveau</option><option value="en_cours">En cours</option><option value="traite">Traité</option></select></div>
+        <div class="champ-administration"><label for="ordre-devis">Trier par date</label><select id="ordre-devis"><option value="recent">Plus récentes d’abord</option><option value="ancien">Plus anciennes d’abord</option></select></div>
+        <button class="bouton bouton-vert" type="submit">Appliquer les filtres</button>
+      </form>
+      <p class="etat-vide" id="etat-devis" role="status" aria-live="polite"></p>
+      <div class="liste-demandes-admin" id="liste-devis" aria-live="polite" aria-busy="false"></div>
+      <nav class="pagination-devis" aria-label="Pages des demandes">
+        <button class="bouton bouton-ligne" id="devis-precedent" type="button" disabled>Demandes précédentes</button>
+        <span id="devis-page" aria-live="polite">Page 1</span>
+        <button class="bouton bouton-ligne" id="devis-suivant" type="button" disabled>Demandes suivantes</button>
+      </nav>
+    </section>
   </main>
 </body>
 </html>

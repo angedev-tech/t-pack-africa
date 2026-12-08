@@ -1,11 +1,12 @@
 # T-Pack Africa
 
-Site vitrine statique en HTML, CSS et JavaScript natif, publié depuis la racine du dépôt par GitHub Pages. Le dépôt ne contient pas de serveur Node.js, de chaîne de compilation ni de dépendance npm configurée.
+Site vitrine statique en HTML, CSS et JavaScript natif, publiable depuis la racine du dépôt par GitHub Pages ou Vercel. Le dépôt ne contient pas de serveur Node.js, de chaîne de compilation ni de dépendance npm configurée.
 
 ## Documentation
 
 - [Architecture et inventaire des fichiers](documentation/architecture.md)
 - [Installation et prévisualisation](documentation/installation.md)
+- [Déploiement sur Vercel](documentation/installation.md#deploiement-sur-vercel)
 - [État et évolution de la base de données](documentation/base-de-donnees.md)
 
 ## Structure actuelle
