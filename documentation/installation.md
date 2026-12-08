@@ -41,9 +41,9 @@ Avant de publier l’option d’enregistrement des demandes, T-Pack Africa doit 
 
 ## PWA et installation
 
-Le manifeste `manifest.json` décrit l’application installable et ses icônes. Le script `scripts/installation-pwa.js` affiche une invitation lors de la première visite, retient l’événement d’installation natif quand le navigateur le propose et fournit les étapes d’ajout à l’écran d’accueil sur iOS ou dans les autres navigateurs. Le choix d’afficher l’invitation est mémorisé dans le stockage local du navigateur.
+Le manifeste `manifest.json` décrit l’application installable et ses icônes dérivées de `images/logo.jpg`. Le script `scripts/installation-pwa.js` affiche une invitation lors de la première visite, retient l’événement d’installation natif quand le navigateur le propose et fournit les étapes d’ajout à l’écran d’accueil sur iOS ou dans les autres navigateurs. Le choix d’afficher l’invitation est mémorisé dans le stockage local du navigateur.
 
-Le préchargeur est défini dans `styles/prechargement.css` et `scripts/prechargement.js`. Il respecte la préférence de réduction des animations et disparaît après le chargement du document, avec une fermeture de secours.
+Le préchargeur est défini dans `styles/prechargement.css` et `scripts/prechargement.js`. Il reste affiché cinq secondes, transition comprise, puis se ferme automatiquement.
 
 Le fichier `service-worker.js`, placé à la racine pour couvrir aussi le chemin du site sur GitHub Pages, met en cache les ressources publiques et les pages déjà consultées. Il ignore les pages d’administration et les requêtes Supabase. Le site reste utilisable en ligne même si l’enregistrement du service worker échoue.
 

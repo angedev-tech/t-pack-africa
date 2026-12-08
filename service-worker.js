@@ -1,6 +1,6 @@
 "use strict";
 
-const NOM_CACHE = "tpack-africa-public-v1";
+const NOM_CACHE = "tpack-africa-public-v2";
 const FICHIERS_DEPART = [
   "./",
   "./index.html",
