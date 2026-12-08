@@ -3,7 +3,8 @@
 (function () {
   const racine = document.documentElement;
   const dureePrechargement = 5000;
-  const dureeTransition = 350;
+  const mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dureeTransition = mouvementReduit ? 0 : 350;
   racine.classList.add("chargement-actif");
 
   let ferme = false;
