@@ -39,8 +39,17 @@ Créez le premier compte dans Supabase Auth, puis ajoutez son UUID à `public.ad
 
 Avant de publier l’option d’enregistrement des demandes, T-Pack Africa doit préciser sa durée de conservation et valider le texte de confidentialité. Le formulaire conserve aussi les options actuelles de préparation manuelle par WhatsApp et e-mail.
 
-## Fonctions
+## PWA et installation
 
+Le manifeste `manifest.json` décrit l’application installable et ses icônes. Le script `scripts/installation-pwa.js` affiche une invitation lors de la première visite, retient l’événement d’installation natif quand le navigateur le propose et fournit les étapes d’ajout à l’écran d’accueil sur iOS ou dans les autres navigateurs. Le choix d’afficher l’invitation est mémorisé dans le stockage local du navigateur.
+
+Le préchargeur est défini dans `styles/prechargement.css` et `scripts/prechargement.js`. Il respecte la préférence de réduction des animations et disparaît après le chargement du document, avec une fermeture de secours.
+
+Le fichier `service-worker.js`, placé à la racine pour couvrir aussi le chemin du site sur GitHub Pages, met en cache les ressources publiques et les pages déjà consultées. Il ignore les pages d’administration et les requêtes Supabase. Le site reste utilisable en ligne même si l’enregistrement du service worker échoue.
+
+L’installation nécessite un hébergement HTTPS, comme GitHub Pages ou Vercel. Sur iPhone et iPad, l’utilisateur doit utiliser le menu Partager du navigateur puis « Ajouter à l’écran d’accueil ».
+
+## Fonctions
 - Les familles du catalogue restent visibles sans Supabase. Les produits détaillés publiés sont chargés depuis la base lorsqu’elle est configurée.
 - Le panier de devis demeure dans le navigateur.
 - Le formulaire peut enregistrer une demande lorsque Supabase et les règles RLS sont prêts; il peut aussi préparer un message que l’utilisateur vérifie et envoie lui-même.

@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "T-Pack Africa",
+  "short_name": "T-Pack Africa",
+  "description": "Les solutions d’emballage T-Pack Africa pour les professionnels.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8faf7",
+  "theme_color": "#10552e",
+  "icons": [
+    {
+      "src": "images/icone-application-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icone-application-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

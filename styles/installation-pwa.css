@@ -1,0 +1,14 @@
+.invitation-installation{position:fixed;right:1rem;bottom:5rem;z-index:90;width:min(27rem,calc(100vw - 2rem));padding:1rem;border:1px solid #dfe7df;border-radius:1rem;background:#fff;color:#242824;box-shadow:0 14px 38px rgb(16 44 27 / .2);opacity:0;transform:translateY(.75rem);transition:opacity .25s ease,transform .25s ease}
+.invitation-installation-visible{opacity:1;transform:translateY(0)}
+.invitation-installation-entete{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;align-items:start;gap:.75rem}
+.invitation-installation-icone{width:3rem;height:3rem;border-radius:.75rem;object-fit:cover}
+.invitation-installation-titre{display:block;color:#10552e;font-size:.98rem;line-height:1.35}
+.invitation-installation-texte{margin:.25rem 0 0;color:#59635b;font-size:.85rem;line-height:1.5}
+.instructions-installation{margin-top:.65rem;padding:.65rem;border-radius:.6rem;background:#f3f7f3;color:#242824}
+.fermer-installation{width:2rem;height:2rem;border:0;border-radius:50%;background:#f3f7f3;color:#354237;font-size:1.35rem;line-height:1}
+.bouton-installation{width:100%;min-height:2.75rem;margin-top:.85rem;border:0;border-radius:.65rem;background:#1b7f38;color:#fff;font-weight:700}
+.bouton-installation:hover{background:#10552e}
+.bouton-installation:focus-visible,.fermer-installation:focus-visible{outline:3px solid #1b7f38;outline-offset:3px}
+.bouton-installation:disabled{cursor:wait;opacity:.7}
+@media(max-width:25rem){.invitation-installation{right:.65rem;bottom:4.5rem;width:calc(100vw - 1.3rem);padding:.85rem}}
+@media(prefers-reduced-motion:reduce){.invitation-installation{transition:none}}

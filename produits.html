@@ -35,8 +35,22 @@
   <script src="scripts/panier.js" defer></script>
   <script src="scripts/recherche.js" defer></script>
   <script src="scripts/filtres.js" defer></script>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="images/logo.jpg">
+  <link rel="stylesheet" href="styles/prechargement.css">
+  <link rel="stylesheet" href="styles/installation-pwa.css">
+  <script src="scripts/prechargement.js"></script>
+  <script src="scripts/installation-pwa.js" defer></script>
 </head>
 <body>
+  <div class="prechargement" data-prechargement role="status" aria-live="polite">
+    <div class="prechargement-panneau">
+      <img class="prechargement-logo" src="images/logo.jpg" alt="" width="82" height="80">
+      <strong class="prechargement-nom">T-Pack Africa</strong>
+      <span class="prechargement-message">Préparation de votre visite</span>
+      <span class="prechargement-indicateur" aria-hidden="true"></span>
+    </div>
+  </div>
   <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
   <header class="entete">
     <div class="conteneur entete-contenu">

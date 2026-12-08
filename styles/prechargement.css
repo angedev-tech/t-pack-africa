@@ -1,0 +1,10 @@
+.prechargement{display:none}
+html.chargement-actif .prechargement{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:1.5rem;background:#f8faf7;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}
+html.chargement-actif.chargement-termine .prechargement{opacity:0;visibility:hidden;pointer-events:none}
+.prechargement-panneau{display:grid;justify-items:center;gap:.65rem;text-align:center;color:#10552e}
+.prechargement-logo{width:5rem;height:5rem;object-fit:cover;border-radius:1.25rem;box-shadow:0 8px 24px rgb(16 85 46 / .12)}
+.prechargement-nom{font-size:1.2rem;letter-spacing:-.02em}
+.prechargement-message{color:#59635b;font-size:.9rem}
+.prechargement-indicateur{width:2rem;height:2rem;margin-top:.35rem;border:3px solid #dcebe0;border-top-color:#1b7f38;border-radius:50%;animation:rotation-prechargement .8s linear infinite}
+@keyframes rotation-prechargement{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html.chargement-actif .prechargement{transition:none}.prechargement-indicateur{animation:none;border-color:#1b7f38;border-right-color:#dcebe0}}

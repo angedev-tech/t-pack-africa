@@ -10,8 +10,22 @@
   <link rel="stylesheet" href="styles/navigation.css"><link rel="stylesheet" href="styles/boutons.css"><link rel="stylesheet" href="styles/sections.css"><link rel="stylesheet" href="styles/catalogue.css"><link rel="stylesheet" href="styles/produits.css"><link rel="stylesheet" href="styles/pied-de-page.css"><link rel="stylesheet" href="styles/responsive.css">
   <script src="services/configuration-supabase.js" defer></script><script src="services/client-supabase.js" defer></script><script src="services/service-produits.js" defer></script><script src="scripts/details-produit.js" defer></script><script src="scripts/principal.js" defer></script>
   <script src="scripts/navigation.js" defer></script>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="images/logo.jpg">
+  <link rel="stylesheet" href="styles/prechargement.css">
+  <link rel="stylesheet" href="styles/installation-pwa.css">
+  <script src="scripts/prechargement.js"></script>
+  <script src="scripts/installation-pwa.js" defer></script>
 </head>
 <body>
+  <div class="prechargement" data-prechargement role="status" aria-live="polite">
+    <div class="prechargement-panneau">
+      <img class="prechargement-logo" src="images/logo.jpg" alt="" width="82" height="80">
+      <strong class="prechargement-nom">T-Pack Africa</strong>
+      <span class="prechargement-message">Préparation de votre visite</span>
+      <span class="prechargement-indicateur" aria-hidden="true"></span>
+    </div>
+  </div>
   <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
   <header class="entete"><div class="conteneur entete-contenu"><a class="logo" href="index.html" aria-label="T-Pack Africa, accueil"><img src="images/logo.jpg" alt="" width="412" height="403"><span><strong>T-Pack Africa</strong><small>La solution emballage</small></span></a><button class="menu-bouton" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true">☰</span></button><nav class="navigation" id="navigation" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="produits.html" aria-current="page">Nos produits</a><a href="solutions.html">Nos solutions</a><a href="contact.html">Contact</a><a class="bouton bouton-vert" href="demande-devis.html">Demander un devis</a></nav></div></header>
   <main id="contenu"><section class="bandeau-page"><div class="conteneur"><p class="surtitre surtitre-clair">Catalogue</p><h1>Détail du produit</h1><p>Consultez les informations disponibles et adressez votre demande à notre équipe.</p></div></section>
