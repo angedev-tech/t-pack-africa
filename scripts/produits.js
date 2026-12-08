@@ -2,6 +2,7 @@
 
 (function () {
   const etat = document.getElementById("etat-produits-publics");
+  const etatCategories = document.getElementById("etat-categories-publices");
   const grille = document.getElementById("grille-produits-publics");
   const serviceProduits = window.tpackAfrica && window.tpackAfrica.serviceProduits;
   const serviceCategories = window.tpackAfrica && window.tpackAfrica.serviceCategories;
@@ -81,17 +82,11 @@
     if (!grilleCategories) return;
     const anciennesCartes = Array.from(grilleCategories.querySelectorAll(".categorie[data-nom]"));
     if (!categories.length) {
-      anciennesCartes.forEach(function (carte) { carte.remove(); });
-      const selectVide = document.getElementById("filtre-famille");
-      if (selectVide) {
-        const optionToutes = document.createElement("option");
-        optionToutes.value = "";
-        optionToutes.textContent = "Toutes les familles";
-        selectVide.replaceChildren(optionToutes);
-      }
+      if (etatCategories) etatCategories.textContent = "Aucune catégorie active n’est enregistrée dans le catalogue en ligne. Les familles de présentation restent consultables ci-dessous; confirmez les disponibilités auprès de notre équipe.";
       if (window.tpackAfrica && window.tpackAfrica.filtrerCatalogue) window.tpackAfrica.filtrerCatalogue();
       return;
     }
+    if (etatCategories) etatCategories.textContent = "";
     const cartesParNom = new Map(anciennesCartes.map(function (carte) { return [normaliser(carte.dataset.nom), carte]; }));
     const nomsActifs = new Set();
     categories.forEach(function (categorie) {
@@ -188,21 +183,28 @@
 
   async function charger() {
     if (!configuration || !configuration.estConfigure()) {
-      etat.textContent = "Le catalogue détaillé sera disponible après la configuration de Supabase. Les familles d’emballages restent consultables ci-dessus.";
+      if (etatCategories) etatCategories.textContent = "Le catalogue en ligne n’est pas configuré. Les familles de présentation restent consultables ci-dessous.";
+      etat.textContent = "Le catalogue détaillé sera disponible après la configuration de Supabase.";
       return;
     }
-    try {
-      if (serviceCategories) {
-        try { actualiserCategories(await serviceCategories.listerPublic()); }
-        catch (_) { /* Le catalogue de familles existant reste visible en cas d’erreur. */ }
+    if (serviceCategories) {
+      try {
+        actualiserCategories(await serviceCategories.listerPublic());
+      } catch (_) {
+        if (etatCategories) etatCategories.textContent = "Impossible de vérifier les catégories auprès du catalogue en ligne. Les familles de présentation restent affichées.";
       }
+    } else if (etatCategories) {
+      etatCategories.textContent = "Le service des catégories est indisponible. Les familles de présentation restent affichées.";
+    }
+    try {
+      if (!serviceProduits || typeof serviceProduits.listerPublic !== "function") throw new Error("Service produits indisponible");
       const categorie = new URLSearchParams(location.search).get("categorie");
       const produits = await serviceProduits.listerPublic(categorie || undefined);
       grille.replaceChildren();
       produits.forEach(function (produit) { grille.append(carteProduit(produit)); });
       etat.textContent = produits.length ? "" : "Aucun produit détaillé n’est publié dans cette catégorie pour le moment.";
-    } catch (erreur) {
-      etat.textContent = "Le catalogue détaillé est indisponible pour le moment. " + erreur.message;
+    } catch (_) {
+      etat.textContent = "Impossible de charger le catalogue détaillé pour le moment. Vérifiez votre connexion puis réessayez.";
     }
   }
 

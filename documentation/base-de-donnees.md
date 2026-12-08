@@ -13,6 +13,22 @@ Sur un nouveau projet Supabase, appliquez les scripts dans l’ordre indiqué da
 
 Les scripts sont séparés par responsabilité et doivent être appliqués dans cet ordre. Ils ne sont pas exécutés automatiquement; le dépôt ne contient pas de configuration Supabase CLI.
 
+## Diagnostic du catalogue
+
+Sur une base existante, exécutez `diagnostic-catalogue.sql` dans l’éditeur SQL Supabase avec un accès administrateur. Ce script est en lecture seule : il compte les catégories actives, les produits publiés et les contenus publiés, puis affiche les catégories et politiques RLS réellement présentes.
+
+Comparez les catégories et leurs slugs avec `donnees-initiales.sql`. Si certaines sont absentes, `reparer-categories-manquantes.sql` ajoute uniquement les lignes qui ne rencontrent aucune contrainte unique. Il ne supprime rien, ne modifie pas les catégories existantes et ne crée aucun produit. Une catégorie existante mais inactive reste inactive; son activation doit être décidée séparément dans l’administration.
+
+### Résultat du contrôle Supabase du 8 décembre 2026
+
+Le diagnostic en lecture seule communiqué depuis l’éditeur SQL indique actuellement zéro ligne dans `categories`, `produits` et `contenu_site`, et aucune catégorie retournée. Les politiques RLS affichées pour ces tables correspondent aux règles attendues dans `politiques-securite.sql`. La cause des réponses publiques `[]` est donc l’absence de données dans les tables, et non une catégorie inactive ou une politique publique manquante. L’historique ne permet pas de savoir si le script initial n’a jamais été appliqué ou si les lignes ont été supprimées auparavant.
+
+`donnees-initiales.sql` contient huit catégories et aucun produit. Après validation, `reparer-categories-manquantes.sql` peut ajouter ces catégories. Les produits et contenus restent à renseigner avec des informations approuvées par T-Pack Africa.
+
+### Vérification après ajout des catégories
+
+Après l’ajout communiqué par le propriétaire, l’API REST publique a répondu `200` avec huit catégories, toutes actives. Leurs huit slugs correspondent aux données initiales. Les endpoints publics des produits et contenus publiés répondent encore `200` avec une liste vide; aucun produit fictif n’a été ajouté.
+
 ## Droits configurés
 
 - La lecture publique est limitée aux catégories actives et aux produits publiés.

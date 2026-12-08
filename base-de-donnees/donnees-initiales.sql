@@ -11,6 +11,6 @@ values
   ('Emballages cosmétiques', 'emballages-cosmetiques', 'Contenants pour vos produits de beauté et de soin.', true),
   ('Pochettes et accessoires', 'pochettes-et-accessoires', 'Pochettes, sachets zippés et accessoires d’emballage.', true),
   ('Fournitures professionnelles', 'fournitures-professionnelles', 'Fournitures et équipements pour vos activités professionnelles.', true)
-on conflict (slug) where slug is not null do nothing;
+on conflict do nothing;
 
 commit;

@@ -3,11 +3,16 @@
 (function () {
   const client = function () { return window.tpackAfrica && window.tpackAfrica.supabase; };
   const auth = function () { return window.tpackAfrica && window.tpackAfrica.authentification; };
+  const clientPublic = function () {
+    const instance = client();
+    if (!instance || typeof instance.appeler !== "function") throw new Error("Le catalogue en ligne est momentanément indisponible.");
+    return instance;
+  };
   const idValide = function (id) { return typeof id === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id); };
 
   async function listerPublic(categorieId) {
     const filtres = {
-      select: "id,nom,reference,description,image_url,image_chemin,categorie_id,categorie:categories(nom)",
+      select: "id,nom,reference,description,image_url,categorie_id,publie,categorie:categories(nom)",
       publie: "eq.true",
       order: "nom.asc"
     };
@@ -16,14 +21,18 @@
       filtres.categorie_id = "eq." + categorieId;
     }
     const parametres = new URLSearchParams(filtres);
-    return client().appeler("rest", "produits?" + parametres);
+    const lignes = await clientPublic().appeler("rest", "produits?" + parametres);
+    if (!Array.isArray(lignes)) throw new Error("La réponse du catalogue est invalide.");
+    return lignes.filter(function (produit) { return produit && produit.publie === true; });
   }
 
   async function obtenirPublic(id) {
     if (!idValide(id)) throw new Error("Identifiant de produit invalide.");
-    const parametres = new URLSearchParams({ select: "id,nom,reference,description,image_url,image_chemin,categorie_id,categorie:categories(nom)", id: "eq." + id, publie: "eq.true", limit: "1" });
-    const lignes = await client().appeler("rest", "produits?" + parametres);
-    return lignes[0] || null;
+    const parametres = new URLSearchParams({ select: "id,nom,reference,description,image_url,categorie_id,publie,categorie:categories(nom)", id: "eq." + id, publie: "eq.true", limit: "1" });
+    const lignes = await clientPublic().appeler("rest", "produits?" + parametres);
+    if (!Array.isArray(lignes)) throw new Error("La réponse du catalogue est invalide.");
+    const produit = lignes[0];
+    return produit && produit.publie === true ? produit : null;
   }
 
   async function listerAdministration() {
